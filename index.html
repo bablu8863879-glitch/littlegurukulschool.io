@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Little Gurukul School · Play Group to Class 1</title>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script>
+      // If not running locally or from the built dist, send users to the static HTML (docs/index.html)
+      const host = window.location.hostname;
+      const isLocal = host === "localhost" || host === "127.0.0.1" || host === "::1";
+      const inDist = window.location.pathname.includes("/dist");
+      const inDocs = window.location.pathname.includes("/docs");
+      if (!isLocal && !inDist && !inDocs) {
+        const target = window.location.pathname.endsWith("/") ? "docs/index.html" : "./docs/index.html";
+        window.location.replace(target);
+      }
+    </script>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
